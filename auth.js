@@ -1,0 +1,6 @@
+const users=()=>JSON.parse(localStorage.getItem("nf_users")||"[]");
+const save=u=>localStorage.setItem("nf_users",JSON.stringify(u));
+const sf=document.getElementById("signupForm");
+if(sf)sf.onsubmit=e=>{e.preventDefault();let u=users();let email=document.getElementById("email").value.trim().toLowerCase();if(u.some(x=>x.email===email)){document.getElementById("signupMsg").textContent="Account already exists.";return}u.push({name:document.getElementById("name").value,email,password:document.getElementById("password").value,role:document.getElementById("role").value});save(u);localStorage.setItem("nf_current",email);document.getElementById("signupMsg").textContent="Account created! Redirecting...";setTimeout(()=>location.href="index.html",700)};
+const lf=document.getElementById("loginForm");
+if(lf)lf.onsubmit=e=>{e.preventDefault();let email=document.getElementById("loginEmail").value.trim().toLowerCase(),pass=document.getElementById("loginPassword").value,u=users().find(x=>x.email===email&&x.password===pass);if(!u){document.getElementById("loginMsg").textContent="Invalid email or password.";return}localStorage.setItem("nf_current",email);document.getElementById("loginMsg").textContent="Login successful!";setTimeout(()=>location.href="index.html",500)};

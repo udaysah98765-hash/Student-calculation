@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nepal Local Finder 🇳🇵</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">🇳🇵 Nepal<span>Finder</span></a>
+  <nav>
+    <a href="#categories">Categories</a>
+    <a href="#featured">Featured</a>
+    <a href="#add">Add Business</a>
+    <button id="themeBtn" class="icon-btn">🌙</button>
+    <button id="authBtn" class="btn small">Login / Sign Up</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-content">
+    <div class="pill">🇳🇵 Discover local places across Nepal</div>
+    <h1>Find what you need,<br><span>right near you.</span></h1>
+    <p>Search hospitals, schools, restaurants, hotels, banks, pharmacies and local services in one beautiful place.</p>
+    <div class="search-box">
+      <input id="searchInput" placeholder="Search a business or service...">
+      <select id="citySelect">
+        <option value="all">All Nepal</option><option>Kathmandu</option><option>Pokhara</option>
+        <option>Biratnagar</option><option>Birgunj</option><option>Siraha</option>
+      </select>
+      <button id="searchBtn" class="btn">🔎 Search</button>
+    </div>
+    <div class="quick"><span>Popular:</span><button data-q="hospital">Hospital</button><button data-q="restaurant">Restaurant</button><button data-q="school">School</button><button data-q="hotel">Hotel</button></div>
+  </div>
+</section>
+
+<section id="categories" class="section">
+  <div class="section-head"><div><p class="eyebrow">EXPLORE</p><h2>Browse categories</h2></div></div>
+  <div class="category-grid" id="categoryGrid"></div>
+</section>
+
+<section id="featured" class="section">
+  <div class="section-head"><div><p class="eyebrow">DISCOVER</p><h2>Featured businesses</h2></div><button id="nearBtn" class="outline">📍 Near me</button></div>
+  <div class="toolbar"><select id="sortSelect"><option value="rating">Top rated</option><option value="name">Name A–Z</option></select><span id="resultCount"></span></div>
+  <div id="businessGrid" class="business-grid"></div>
+</section>
+
+<section id="add" class="cta">
+  <div><p class="eyebrow">GROW YOUR BUSINESS</p><h2>Put your business in front of local customers.</h2><p>Create a free listing today. Premium businesses can be featured at the top.</p></div>
+  <button id="addBtn" class="btn">＋ Add Your Business</button>
+</section>
+</main>
+
+<footer><div><b>🇳🇵 NepalFinder</b><p>One place to discover local services.</p></div><div><b>Contact</b><p>udaysah1234565@gmail.com</p></div><div><b>Future-ready</b><p>Premium listings • Ads • Reviews</p></div></footer>
+
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="close">×</button><div id="modalContent"></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>
